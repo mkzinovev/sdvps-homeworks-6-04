@@ -1,0 +1,32 @@
+# Global configuration
+global:
+  scrape_interval: 15s       # Интервал опроса метрик
+  evaluation_interval: 15s   # Интервал проверки правил
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['alertmanager:9093']
+
+# Rule files (alert rules)
+rule_files:
+  - "alerts.yml"  # Подключение твоих правил
+
+# Scrape configurations
+scrape_configs:
+  # Сбор метрик самого Prometheus
+  - job_name: 'prometheus-self'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Сбор метрик Pushgateway
+  - job_name: 'pushgateway'
+    honor_labels: true
+    static_configs:
+      - targets: ['zinovyevmk-netology-pushgateway:9091']
+
+  # Пример: можно добавить сбор метрик с других контейнеров/сервисов
+  # - job_name: 'my-service'
+  #   static_configs:
+  #     - targets: ['my-service:9100']

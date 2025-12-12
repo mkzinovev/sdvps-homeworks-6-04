@@ -1,0 +1,11 @@
+groups:
+  - name: Netology
+    rules:
+      - alert: Danger
+        expr: vector(1)
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Docker metric is above 1"
+          description: "The docker metric for job netology is > 1 for 10s"
